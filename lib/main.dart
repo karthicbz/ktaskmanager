@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:ktaskmanager/bl/cubit/processes_cubit.dart';
 import 'package:ktaskmanager/bl/cubit/shared_prefs_cubit.dart';
 import 'package:ktaskmanager/bl/cubit/theme_cubit.dart';
 import 'package:ktaskmanager/presentation/pages/homepage.dart';
@@ -20,6 +21,8 @@ class MyApp extends StatelessWidget {
         RepositoryProvider(
           create: (_) => ThemeCubit(sharedPrefsCubit: SharedPrefsCubit()),
         ),
+
+        RepositoryProvider(create: (_) => ProcessesCubit()),
       ],
       child: BlocBuilder<ThemeCubit, ThemeState>(
         builder: (context, state) {
